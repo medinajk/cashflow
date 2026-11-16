@@ -20,7 +20,8 @@ namespace CashFlow.Infrastructure
         // Funções privadas para organizar e definir os repositories
         private static void AddRepositories(IServiceCollection services)
         {
-            services.AddScoped<IExpensesRepository, ExpensesRepository>();
+            services.AddScoped<IExpensesReadOnlyRepository, ExpensesRepository>();
+            services.AddScoped<IExpensesWriteOnlyRepository, ExpensesRepository>();
             services.AddScoped<IUnityOfWork, UnityOfWork>();
         }
 
