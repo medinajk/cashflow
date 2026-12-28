@@ -1,4 +1,4 @@
-Sobre o projeto
+## Sobre o projeto
 Esta API, desenvolvida utilizando .NET 8, adota os princípios do Domain-Driven Design (DDD) para oferecer uma solução estruturada e eficaz no gerenciamento de despesas pessoais. 
 O principal objetivo é permitir que os usuários registrem suas despesas, detalhando informações como título, data e hora, descrição, valor e tipo de pagamento,
 com os dados sendo armazenados de forma segura em um banco de dados MySQL.
