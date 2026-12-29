@@ -8,6 +8,7 @@ public class GetAllExpenseUseCase : IGetAllExpenseUseCase
 {
     private readonly IExpensesReadOnlyRepository _repository;
     private readonly IMapper _mapper;
+
     public GetAllExpenseUseCase(IExpensesReadOnlyRepository repository, IMapper mapper)
     {
         _repository = repository;

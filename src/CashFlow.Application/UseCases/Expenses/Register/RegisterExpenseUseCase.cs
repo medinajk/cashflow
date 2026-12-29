@@ -6,22 +6,23 @@ using CashFlow.Domain.Entities;
 using CashFlow.Domain.Repositories;
 using CashFlow.Domain.Repositories.Expenses;
 using CashFlow.Exception.ExceptionsBase;
+using CashFlow.Application.UseCases;
 
 namespace CashFlow.Application.UseCase.Expenses.Register
 {
     public class RegisterExpenseUseCase : IRegisterExpenseUseCase
     {
         private readonly IExpensesWriteOnlyRepository _repository;
-        private readonly IUnityOfWork _unityOfWork;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public RegisterExpenseUseCase(IExpensesWriteOnlyRepository repository, IUnityOfWork unityOfWork, IMapper mapper)
+        public RegisterExpenseUseCase(IExpensesWriteOnlyRepository repository, IUnitOfWork unitOfWork, IMapper mapper)
         {
             _repository = repository;
-            _unityOfWork = unityOfWork;
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-        public async Task<ResponseRegisterExpenseJson> Execute(RequestRegisterExpenseJson request)
+        public async Task<ResponseRegisterExpenseJson> Execute(RequestExpenseJson request)
         {
             Validate(request);
 
@@ -29,13 +30,13 @@ namespace CashFlow.Application.UseCase.Expenses.Register
 
             await _repository.Add(entity);
 
-            await _unityOfWork.Commit();
+            await _unitOfWork.Commit();
 
             return _mapper.Map<ResponseRegisterExpenseJson>(entity);
         }
-        private void Validate(RequestRegisterExpenseJson request)
+        private void Validate(RequestExpenseJson request)
         {
-            var validator = new RegisterExpenseValidator(); // instancia do validator
+            var validator = new ExpenseValidator();
 
             var result = validator.Validate(request);
 

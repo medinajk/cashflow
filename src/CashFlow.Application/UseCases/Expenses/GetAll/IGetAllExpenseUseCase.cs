@@ -1,5 +1,8 @@
-﻿namespace CashFlow.Application.UseCases.Expenses.GetAll;
+﻿using CashFlow.Communication.Responses;
 
-public class IGetAllExpenseUseCase
+namespace CashFlow.Application.UseCases.Expenses.GetAll;
+
+public interface IGetAllExpenseUseCase
 {
+    Task<ResponseExpensesJson> Execute();
 }

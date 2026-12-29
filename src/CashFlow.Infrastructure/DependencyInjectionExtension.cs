@@ -22,7 +22,8 @@ namespace CashFlow.Infrastructure
         {
             services.AddScoped<IExpensesReadOnlyRepository, ExpensesRepository>();
             services.AddScoped<IExpensesWriteOnlyRepository, ExpensesRepository>();
-            services.AddScoped<IUnityOfWork, UnityOfWork>();
+            services.AddScoped<IExpensesUpdateOnlyRepository, ExpensesRepository>();
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
         }
 
         private static void AddDbContext(IServiceCollection services, IConfiguration configuration)

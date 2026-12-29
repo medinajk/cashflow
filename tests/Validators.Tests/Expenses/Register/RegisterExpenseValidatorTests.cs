@@ -1,6 +1,5 @@
-﻿using CashFlow.Application.UseCase.Expenses.Register;
+﻿using CashFlow.Application.UseCases;
 using CashFlow.Communication.Enum;
-using CashFlow.Communication.Request;
 using CashFlow.Exception;
 using CommandTestUtilities.Requests;
 using FluentAssertions;
@@ -15,7 +14,7 @@ namespace Validators.Tests.Expenses.Register
             // precisam dos 3 As para criar o cenário de teste: Arrange, Act e Assert
 
             // Arrange - instancia o validator
-            var validator = new RegisterExpenseValidator();
+            var validator = new ExpenseValidator();
             var request = RequestRegisterExpenseJsonBuilder.Build();
 
             // act - chama o método de validação
@@ -32,7 +31,7 @@ namespace Validators.Tests.Expenses.Register
         public void Error_Title_Empty(string title)
         {
             // Arrange - instancia o validator
-            var validator = new RegisterExpenseValidator();
+            var validator = new ExpenseValidator();
             var request = RequestRegisterExpenseJsonBuilder.Build();
             request.Title = title;
 
@@ -49,7 +48,7 @@ namespace Validators.Tests.Expenses.Register
         public void Error_Date_Future()
         {
             // Arrange - instancia o validator
-            var validator = new RegisterExpenseValidator();
+            var validator = new ExpenseValidator();
             var request = RequestRegisterExpenseJsonBuilder.Build();
             request.Date = DateTime.UtcNow.AddDays(1);
 
@@ -65,8 +64,8 @@ namespace Validators.Tests.Expenses.Register
         [Fact]
         public void Error_Payment_Type_Invalid()
         {
-            // Arrange - instancia o validator
-            var validator = new RegisterExpenseValidator();
+            //Arrange
+            var validator = new ExpenseValidator();
             var request = RequestRegisterExpenseJsonBuilder.Build();
             request.PaymentType = (PaymentType)700;
 
@@ -82,10 +81,12 @@ namespace Validators.Tests.Expenses.Register
         [Theory]
         [InlineData(0)]
         [InlineData(-1)]
+        [InlineData(-2)]
+        [InlineData(-7)]
         public void Error_Amount_Invalid(decimal amount)
         {
             // Arrange - instancia o validator
-            var validator = new RegisterExpenseValidator();
+            var validator = new ExpenseValidator();
             var request = RequestRegisterExpenseJsonBuilder.Build();
             request.Amount = amount;
 

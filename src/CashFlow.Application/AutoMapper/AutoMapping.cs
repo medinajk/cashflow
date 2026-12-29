@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using CashFlow.Communication.Request;
-using CashFlow.Communication.Response;
 using CashFlow.Communication.Responses;
 using CashFlow.Domain.Entities;
 
@@ -14,16 +13,17 @@ public class AutoMapping : Profile
         EntityToResponse();
     }
 
-    // Requisição para Entidade
+    // Converte os dados recebidos pela API em uma entidade
     private void RequestToEntity()
     {
-        CreateMap<RequestRegisterExpenseJson, Expense>();
+        CreateMap<RequestExpenseJson, Expense>();
     }
 
-    // Resposta
-    private void EntityToResponse()
+    private void EntityToResponse() 
     {
-        CreateMap<Expense, RequestRegisterExpenseJson>();
+        // Converte a entidade em um objeto de requisição
+        CreateMap<Expense, RequestExpenseJson>();
+        // Converte a entidade em uma resposta resumida
         CreateMap<Expense, ResponseShortExpenseJson>();
         CreateMap<Expense, ResponseExpensesJson>();
     }
